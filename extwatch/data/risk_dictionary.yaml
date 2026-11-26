@@ -1,0 +1,369 @@
+# ExtWatch risk dictionary
+# ------------------------
+# Edit this file to change risk levels; no code change is needed.
+# Override location with the EXTWATCH_RISK_DICTIONARY environment variable.
+#
+# Each entry:
+#   risk:        low | medium | high | unknown
+#   explanation: ONE line, shown to users as evidence context
+#   review:      TODO | reviewed
+#
+# review: TODO means "drafted by the assistant, not yet validated by the team".
+# ALL entries start as TODO: risk levels are a team policy decision, and the
+# explanations must be checked against official documentation:
+#   - Chrome: developer.chrome.com, "Permissions list" and "Match patterns"
+#   - Firefox: MDN, "manifest.json > permissions"
+#   - VS Code: code.visualstudio.com, "Activation Events"
+# Entries with risk: unknown are ones where the assistant chose not to guess.
+#
+# Important: VS Code extensions have NO permission model. Any editor extension
+# runs with the user's full privileges (files, network, processes). Their risk
+# comes from activation (when code runs) and from the code itself (Phase 3).
+
+schema_version: 1
+
+defaults:
+  unknown_permission:
+    risk: unknown
+    explanation: "Permission not in the dictionary; review it manually and add an entry."
+    review: TODO
+  unknown_activation_event:
+    risk: unknown
+    explanation: "Activation event not in the dictionary; review it manually and add an entry."
+    review: TODO
+
+# --------------------------------------------------------------------------
+# API permissions (browser extensions). Keys ending in ".*" match by prefix.
+# --------------------------------------------------------------------------
+permissions:
+  activeTab:
+    risk: low
+    explanation: "Temporary access to the current tab only after a user action (click or shortcut)."
+    review: TODO
+  alarms:
+    risk: low
+    explanation: "Schedule code to run periodically or at a given time."
+    review: TODO
+  background:
+    risk: medium
+    explanation: "Lets the browser start early and keep the extension running after windows close (Chrome)."
+    review: TODO
+  bookmarks:
+    risk: medium
+    explanation: "Read and modify all bookmarks."
+    review: TODO
+  browsingData:
+    risk: medium
+    explanation: "Delete browsing data such as history, cookies and cache; can erase traces."
+    review: TODO
+  clipboardRead:
+    risk: high
+    explanation: "Read clipboard contents, which often hold passwords, tokens or keys."
+    review: TODO
+  clipboardWrite:
+    risk: medium
+    explanation: "Write to the clipboard; can silently replace copied content such as payment addresses."
+    review: TODO
+  contentSettings:
+    risk: medium
+    explanation: "Change per-site settings such as JavaScript, cookies, camera or microphone."
+    review: TODO
+  contextMenus:
+    risk: low
+    explanation: "Add items to the browser context menu."
+    review: TODO
+  menus:
+    risk: low
+    explanation: "Add items to browser menus (Firefox)."
+    review: TODO
+  cookies:
+    risk: high
+    explanation: "Read and modify cookies, including session cookies, for sites it has host access to."
+    review: TODO
+  debugger:
+    risk: high
+    explanation: "Attach the DevTools protocol to tabs: read and alter pages, network traffic and input."
+    review: TODO
+  declarativeNetRequest:
+    risk: medium
+    explanation: "Block or modify network requests with declarative rules."
+    review: TODO
+  declarativeNetRequestWithHostAccess:
+    risk: medium
+    explanation: "Declarative request rules limited to granted hosts, including redirects."
+    review: TODO
+  declarativeNetRequestFeedback:
+    risk: medium
+    explanation: "See which request rules matched, exposing details of requests."
+    review: TODO
+  desktopCapture:
+    risk: high
+    explanation: "Capture screen, window or tab content."
+    review: TODO
+  downloads:
+    risk: medium
+    explanation: "Start, monitor and manage downloads; can write files to disk."
+    review: TODO
+  downloads.open:
+    risk: medium
+    explanation: "Open downloaded files."
+    review: TODO
+  geolocation:
+    risk: medium
+    explanation: "Access the user's physical location."
+    review: TODO
+  history:
+    risk: high
+    explanation: "Read and modify the full browsing history."
+    review: TODO
+  identity:
+    risk: medium
+    explanation: "Obtain OAuth2 tokens for the signed-in user."
+    review: TODO
+  idle:
+    risk: low
+    explanation: "Detect when the machine is idle or locked."
+    review: TODO
+  management:
+    risk: high
+    explanation: "List, enable, disable or uninstall other extensions, including security tools."
+    review: TODO
+  nativeMessaging:
+    risk: high
+    explanation: "Exchange messages with native programs installed on the machine, outside the browser sandbox."
+    review: TODO
+  notifications:
+    risk: low
+    explanation: "Show system notifications."
+    review: TODO
+  offscreen:
+    risk: unknown
+    explanation: "TODO: verify in Chrome docs what offscreen documents allow before assigning a level."
+    review: TODO
+  pageCapture:
+    risk: high
+    explanation: "Save full page content as MHTML."
+    review: TODO
+  privacy:
+    risk: medium
+    explanation: "Change privacy-related browser settings."
+    review: TODO
+  proxy:
+    risk: high
+    explanation: "Route browser traffic through a proxy of its choice."
+    review: TODO
+  scripting:
+    risk: medium
+    explanation: "Inject scripts into pages it has host access to; dangerous when combined with broad hosts."
+    review: TODO
+  sessions:
+    risk: medium
+    explanation: "Query and restore recently closed tabs and windows."
+    review: TODO
+  storage:
+    risk: low
+    explanation: "Store extension data locally or in browser sync storage."
+    review: TODO
+  tabCapture:
+    risk: high
+    explanation: "Capture audio and video of a tab."
+    review: TODO
+  tabs:
+    risk: medium
+    explanation: "Read URL, title and icon of every open tab."
+    review: TODO
+  topSites:
+    risk: medium
+    explanation: "Read the list of most visited sites."
+    review: TODO
+  unlimitedStorage:
+    risk: low
+    explanation: "Store data without the default storage quota."
+    review: TODO
+  webNavigation:
+    risk: medium
+    explanation: "Observe navigation events, with URLs, in all tabs."
+    review: TODO
+  webRequest:
+    risk: high
+    explanation: "Observe network requests for granted hosts (and modify them in MV2 with blocking)."
+    review: TODO
+  webRequestBlocking:
+    risk: high
+    explanation: "Intercept and modify network requests synchronously (MV2, Firefox)."
+    review: TODO
+  webRequestFilterResponse:
+    risk: high
+    explanation: "Read and rewrite HTTP response bodies (Firefox)."
+    review: TODO
+  userScripts:
+    risk: high
+    explanation: "Register and run arbitrary user scripts on pages."
+    review: TODO
+  sidePanel:
+    risk: low
+    explanation: "Show a side panel UI."
+    review: TODO
+  tabGroups:
+    risk: low
+    explanation: "Manage tab groups."
+    review: TODO
+  dns:
+    risk: medium
+    explanation: "Resolve domain names directly (Firefox)."
+    review: TODO
+  find:
+    risk: unknown
+    explanation: "TODO: verify on MDN what page text the find API exposes before assigning a level."
+    review: TODO
+  browserSettings:
+    risk: medium
+    explanation: "Change global browser settings (Firefox)."
+    review: TODO
+  pkcs11:
+    risk: unknown
+    explanation: "TODO: verify on MDN; manages security modules used for certificates."
+    review: TODO
+  gcm:
+    risk: unknown
+    explanation: "TODO: verify; push messaging could act as a remote command channel."
+    review: TODO
+  system.*:
+    risk: low
+    explanation: "Read hardware information such as CPU, memory, storage or displays."
+    review: TODO
+  enterprise.*:
+    risk: unknown
+    explanation: "TODO: enterprise APIs are policy-installed only; verify each in Chrome docs."
+    review: TODO
+
+# --------------------------------------------------------------------------
+# Host patterns. The CATEGORY is computed in code (extwatch/risk.py,
+# classify_host_pattern); the RISK of each category is set here.
+# --------------------------------------------------------------------------
+host_patterns:
+  all_urls:
+    risk: high
+    explanation: "Access to every website: can read and change page content everywhere."
+    review: TODO
+  all_hosts:
+    risk: high
+    explanation: "Wildcard host: same as access to every website for that scheme."
+    review: TODO
+  file_scheme:
+    risk: high
+    explanation: "Access to local files through file:// URLs (Chrome requires a user toggle)."
+    review: TODO
+  localhost:
+    risk: medium
+    explanation: "Access to services on the local machine, such as dev servers or admin panels."
+    review: TODO
+  wildcard_subdomain:
+    risk: medium
+    explanation: "Access to every subdomain of one domain."
+    review: TODO
+  single_host:
+    risk: low
+    explanation: "Access limited to one host; check that the host is expected for this extension."
+    review: TODO
+  invalid:
+    risk: unknown
+    explanation: "Pattern could not be parsed; review manually."
+    review: TODO
+
+# Exact pattern overrides, checked before categories. Example:
+#   "*://*.example.com/*":
+#     risk: low
+#     explanation: "Our own intranet."
+#     review: reviewed
+host_pattern_overrides: {}
+
+# --------------------------------------------------------------------------
+# VS Code activation events. "name:argument" events match on "name".
+# --------------------------------------------------------------------------
+activation_events:
+  "*":
+    risk: medium
+    explanation: "Activates at every editor startup, whether or not the extension is used."
+    review: TODO
+  onStartupFinished:
+    risk: medium
+    explanation: "Activates shortly after every editor startup."
+    review: TODO
+  workspaceContains:
+    risk: medium
+    explanation: "Activates when an opened folder contains a matching file; a cloned repo can trigger it."
+    review: TODO
+  onUri:
+    risk: medium
+    explanation: "Activates when a vscode:// link for this extension is opened; externally triggerable."
+    review: TODO
+  onLanguage:
+    risk: low
+    explanation: "Activates when a file of a given language is opened."
+    review: TODO
+  onCommand:
+    risk: low
+    explanation: "Activates when the user runs one of its commands."
+    review: TODO
+  onView:
+    risk: low
+    explanation: "Activates when one of its views is shown."
+    review: TODO
+  onFileSystem:
+    risk: low
+    explanation: "Activates when a file from a given URI scheme is read."
+    review: TODO
+  onDebug:
+    risk: low
+    explanation: "Activates when a debug session starts."
+    review: TODO
+  onWebviewPanel:
+    risk: low
+    explanation: "Activates when one of its webview panels is restored."
+    review: TODO
+  onCustomEditor:
+    risk: low
+    explanation: "Activates when one of its custom editors is opened."
+    review: TODO
+  onAuthenticationRequest:
+    risk: unknown
+    explanation: "TODO: verify in VS Code docs; activates when an auth session is requested."
+    review: TODO
+  onTerminalProfile:
+    risk: low
+    explanation: "Activates when one of its terminal profiles is launched."
+    review: TODO
+
+# --------------------------------------------------------------------------
+# Manifest features detected in code (extwatch/risk.py, assess_manifest).
+# --------------------------------------------------------------------------
+manifest_features:
+  csp_unsafe_eval:
+    risk: high
+    explanation: "CSP allows 'unsafe-eval': strings can be turned into code at runtime."
+    review: TODO
+  csp_unsafe_inline:
+    risk: medium
+    explanation: "CSP allows 'unsafe-inline' scripts in extension pages."
+    review: TODO
+  csp_wasm_unsafe_eval:
+    risk: low
+    explanation: "CSP allows WebAssembly compilation ('wasm-unsafe-eval')."
+    review: TODO
+  csp_remote_script_source:
+    risk: high
+    explanation: "CSP allows scripts from remote origins: code can change without a new version."
+    review: TODO
+  externally_connectable_broad:
+    risk: high
+    explanation: "Any website matching a broad pattern can send messages to the extension."
+    review: TODO
+  externally_connectable_any_extension:
+    risk: medium
+    explanation: "Any other extension can send messages to this extension."
+    review: TODO
+  custom_update_url:
+    risk: unknown
+    explanation: "Declares its own update server. TODO: list verified official store update URLs to tell them apart."
+    review: TODO

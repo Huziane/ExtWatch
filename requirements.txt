@@ -1,0 +1,10 @@
+# Runtime core
+PyYAML>=6.0.0
+
+# Dashboard / Web API
+fastapi>=0.100.0
+uvicorn>=0.20.0
+
+# Testing & Development
+pytest>=7.0.0
+httpx>=0.24.0

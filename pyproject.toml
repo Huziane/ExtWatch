@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "extwatch"
+version = "0.1.0"
+description = "Static, explainable risk monitoring for browser and editor extension updates"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+extwatch = "extwatch.cli:main"
+
+[project.optional-dependencies]
+dashboard = ["fastapi>=0.100.0", "uvicorn>=0.20.0", "python-multipart>=0.0.6"]
+dev = ["pytest>=7", "httpx>=0.24.0", "fastapi>=0.100.0", "uvicorn>=0.20.0", "python-multipart>=0.0.6"]
+
+[tool.setuptools.packages.find]
+include = ["extwatch*"]
+
+[tool.setuptools.package-data]
+extwatch = ["data/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

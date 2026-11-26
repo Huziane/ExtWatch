@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local databases & env
+*.db
+*.sqlite
+*.sqlite3
+.env
+.extwatch/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

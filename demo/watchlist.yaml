@@ -1,0 +1,12 @@
+watchlist_version: '1.0'
+extensions:
+- id: formulahendry.auto-close-tag
+  name: Auto Close Tag (VS Code)
+  kind: vscode
+  collector: local
+  local_dir: demo
+- id: darkreader
+  name: Dark Reader (Chrome MV3)
+  kind: browser
+  collector: local
+  local_dir: demo

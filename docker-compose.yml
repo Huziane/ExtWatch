@@ -1,0 +1,12 @@
+services:
+  extwatch:
+    build: .
+    container_name: extwatch-dashboard
+    ports:
+      - "8000:8000"
+    volumes:
+      - extwatch_data:/data
+    restart: unless-stopped
+
+volumes:
+  extwatch_data:
